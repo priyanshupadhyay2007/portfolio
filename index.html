@@ -123,7 +123,7 @@
       <h2 class="section-title">Projects</h2>
       <div class="row-list">
         <article class="row">
-          <div class="row-logo"><span>INKD</span><img src="inkd.png" alt="INKD logo" onerror="this.style.display='none'"></div>
+          <div class="row-logo"><span>INKD</span></div>
           <div class="row-body">
             <h3>INKD</h3>
             <p class="card-sub">IIMB BBA Project</p>
@@ -194,6 +194,7 @@
       order = order.map(function (v) { return (v + 2) % 3; });
       render();
     });
+
     // Random fun facts pop-up (bottom-right corner)
     var facts = [
       'Priyansh loves watching Formula 1.',
@@ -204,6 +205,7 @@
     var box = document.getElementById('funfact');
     var pill = document.getElementById('funfactOpen');
     var textEl = document.getElementById('funfactText');
+
     // Shuffled queue: every fact is shown once before any fact repeats
     var queue = [];
     var lastShown = -1;
@@ -223,6 +225,7 @@
       lastShown = queue.shift();
       textEl.textContent = facts[lastShown];
     }
+
     // Soft two-note chime made with the Web Audio API (no sound file needed)
     var audioCtx = null;
     function chime() {
@@ -247,6 +250,7 @@
         });
       } catch (e) { /* browser blocked audio: the pop-up still works silently */ }
     }
+
     function openBox() { showFact(); box.classList.add('show'); pill.classList.remove('show'); chime(); }
     function closeBox() { box.classList.remove('show'); pill.classList.add('show'); }
     document.getElementById('funfactNext').addEventListener('click', showFact);
